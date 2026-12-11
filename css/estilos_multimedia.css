@@ -1,0 +1,312 @@
+
+/* ===== CONFIGURACIÓN GENERAL ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Oswald', sans-serif;
+    background-color: #0a0a0a;
+    color: #f0f0f0;
+    line-height: 1.4;
+}
+
+/* ===== HEADER ===== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 3rem;
+    min-height: 80px;
+    background: #000;
+    border-bottom: 1px solid #1a1a1a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 2px;
+    position: relative;
+    white-space: nowrap;
+}
+
+.logo::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #c8102e;
+}
+
+.nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2.2rem;
+}
+
+.nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    position: relative;
+    transition: color 0.25s;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: #fff;
+}
+
+.nav a.active::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #c8102e;
+}
+
+.social {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.social a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.25s;
+}
+
+.social a:hover {
+    color: #c8102e;
+}
+
+/* ===== MULTIMEDIA ===== */
+
+.multimedia-section {
+    background: #0a0a0a;
+    color: #e0e0e0;
+    padding: 80px 40px 100px;
+}
+
+.multimedia-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #f0f0f0;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+}
+
+/* ===== TÍTULO DE GALERÍA ===== */
+
+.section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: #e63946;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.section-label .red-line {
+    flex: 1;
+    height: 1px;
+    background: #e63946;
+    max-width: 120px;
+}
+
+/* ===== GALERÍA ===== */
+
+.galeria-container {
+    max-width: 1200px;
+    margin: 0 auto 80px;
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.galeria-item {
+    overflow: hidden;
+    border-radius: 4px;
+    aspect-ratio: 16 / 10;
+    background: #111;
+}
+
+.galeria-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, filter 0.5s ease;
+    filter: grayscale(20%);
+}
+
+.galeria-item:hover img {
+    transform: scale(1.08);
+    filter: grayscale(0%);
+}
+
+/* ===== TABLETS ===== */
+
+@media (max-width: 1024px) {
+
+    .header {
+        padding: 0 2rem;
+    }
+
+    .nav ul {
+        gap: 1rem;
+    }
+
+    .nav a {
+        font-size: 0.85rem;
+    }
+
+    .logo {
+        font-size: 2rem;
+    }
+
+    .galeria-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* ===== TABLETS PEQUEÑAS ===== */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 20px;
+    }
+
+    .social {
+        justify-content: center;
+    }
+
+    .multimedia-section {
+        padding: 60px 25px 80px;
+    }
+
+    .multimedia-title {
+        margin-bottom: 40px;
+    }
+
+}
+
+/* ===== CELULARES ===== */
+
+@media (max-width: 600px) {
+
+    .header {
+        gap: 20px;
+        padding: 20px 15px;
+    }
+
+    .logo {
+        font-size: 2.2rem;
+    }
+
+    .nav {
+        width: 100%;
+    }
+
+    .nav ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px 10px;
+        text-align: center;
+    }
+
+    .nav a {
+        font-size: 0.82rem;
+        letter-spacing: 1px;
+    }
+
+    .nav a.active::after {
+        bottom: -5px;
+    }
+
+    .social {
+        gap: 25px;
+    }
+
+    .multimedia-section {
+        padding: 45px 18px 60px;
+    }
+
+    .multimedia-title {
+        font-size: clamp(2.7rem, 12vw, 4rem);
+        letter-spacing: 2px;
+        margin-bottom: 35px;
+    }
+
+    .section-label {
+        font-size: 1rem;
+        margin-bottom: 22px;
+    }
+
+    .galeria-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .galeria-item {
+        aspect-ratio: 16 / 10;
+    }
+
+}
+
+/* ===== CELULARES PEQUEÑOS ===== */
+
+@media (max-width: 360px) {
+
+    .logo {
+        font-size: 1.9rem;
+    }
+
+    .nav a {
+        font-size: 0.75rem;
+    }
+
+    .multimedia-section {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+}
+  

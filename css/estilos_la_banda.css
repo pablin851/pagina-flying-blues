@@ -1,0 +1,644 @@
+
+/* =====================================
+   CONFIGURACIÓN GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    width: 100%;
+    min-height: 100%;
+    font-family: 'Oswald', 'Bebas Neue', sans-serif;
+    background-color: #0a0a0a;
+    color: #f0f0f0;
+    line-height: 1.4;
+    overflow-x: hidden;
+}
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 0 clamp(20px, 3vw, 48px);
+    min-height: 80px;
+    background: #000;
+    border-bottom: 1px solid #1a1a1a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 2px;
+    position: relative;
+    white-space: nowrap;
+}
+
+.logo::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #c8102e;
+}
+
+/* =====================================
+   NAVEGACIÓN
+===================================== */
+
+.nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: clamp(12px, 2vw, 30px);
+}
+
+.nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: clamp(0.8rem, 1vw, 0.95rem);
+    letter-spacing: 1.2px;
+    position: relative;
+    transition: color 0.25s;
+    white-space: nowrap;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: #fff;
+}
+
+.nav a.active::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #c8102e;
+}
+
+/* =====================================
+   REDES SOCIALES
+===================================== */
+
+.social {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.social a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.25s;
+}
+
+.social a:hover {
+    color: #c8102e;
+}
+
+/* =====================================
+   CONTENEDOR PRINCIPAL
+===================================== */
+
+.la-banda {
+    background-color: #0a0a0a;
+    color: #e5e5e5;
+    padding: clamp(35px, 5vw, 60px) clamp(18px, 4vw, 40px) 100px;
+    font-family: 'Oswald', sans-serif;
+}
+
+/* =====================================
+   PRESENTACIÓN DE LA BANDA
+===================================== */
+
+.banda-top {
+    display: flex;
+    gap: clamp(30px, 5vw, 60px);
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto 90px;
+    align-items: center;
+}
+
+.banda-left {
+    flex: 1.1;
+    min-width: 0;
+}
+
+.titulo-banda {
+    font-family: 'Oswald', Impact, sans-serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: #f2f2f2;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.8);
+}
+
+.foto-grupo {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.foto-grupo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(20%) contrast(1.1);
+}
+
+/* =====================================
+   TEXTO DE PRESENTACIÓN
+===================================== */
+
+.banda-right {
+    flex: 1;
+    min-width: 0;
+    padding-top: 20px;
+}
+
+.etiqueta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #e63946;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.linea-roja {
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    background: #e63946;
+    flex-shrink: 0;
+}
+
+.slogan {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.descripcion p {
+    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+    line-height: 1.7;
+    color: #b3b3b3;
+    margin-bottom: 16px;
+}
+
+/* =====================================
+   CONOCE A LA BANDA
+===================================== */
+
+.conoce-banda {
+    max-width: 1100px;
+    margin: 0 auto 80px;
+}
+
+.titulo-conoce {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 4px;
+    color: #e63946;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.titulo-conoce .linea {
+    height: 1px;
+    width: 70px;
+    background: #e63946;
+    flex-shrink: 0;
+}
+
+/* =====================================
+   INTEGRANTES
+===================================== */
+
+.miembros {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+}
+
+.miembro {
+    text-align: center;
+    min-width: 0;
+}
+
+.foto-miembro {
+    width: clamp(130px, 16vw, 170px);
+    aspect-ratio: 1;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #333;
+    transition: all 0.3s ease;
+}
+
+.foto-miembro img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(40%);
+    transition: filter 0.3s;
+}
+
+.miembro:hover .foto-miembro {
+    border-color: #e63946;
+    transform: translateY(-6px);
+}
+
+.miembro:hover .foto-miembro img {
+    filter: grayscale(0%);
+}
+
+.miembro h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.rol {
+    display: block;
+    color: #e63946;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.btn-ver {
+    display: inline-block;
+    padding: 7px 18px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: #e63946;
+    border: 1px solid #e63946;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: all 0.25s;
+}
+
+.btn-ver:hover {
+    background: #e63946;
+    color: #fff;
+}
+
+/* =====================================
+   BIOGRAFÍAS
+===================================== */
+
+.biografias-container {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.bio {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    background: #111;
+    border: 1px solid #222;
+    padding: 30px;
+    border-radius: 8px;
+    scroll-margin-top: 25px;
+}
+
+.bio-foto {
+    width: 160px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #e63946;
+    flex-shrink: 0;
+}
+
+.bio-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bio-texto {
+    min-width: 0;
+}
+
+.bio-texto h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.7rem;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.bio-texto h3 span {
+    font-size: 0.95rem;
+    color: #e63946;
+    margin-left: 8px;
+}
+
+.bio-texto p {
+    color: #b0b0b0;
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+/* =====================================
+   TABLETS
+===================================== */
+
+@media (max-width: 1024px) {
+
+    .header {
+        padding: 15px 25px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .nav {
+        width: 100%;
+    }
+
+    .nav ul {
+        gap: 15px 25px;
+    }
+
+    .social {
+        justify-content: center;
+    }
+
+    .banda-top {
+        gap: 30px;
+    }
+
+    .miembros {
+        gap: 25px;
+    }
+
+    .bio {
+        gap: 25px;
+        padding: 25px;
+    }
+
+    .bio-foto {
+        width: 135px;
+    }
+}
+
+/* =====================================
+   TABLETS PEQUEÑAS Y CELULARES
+===================================== */
+
+@media (max-width: 768px) {
+
+    .banda-top {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 40px;
+    }
+
+    .banda-left,
+    .banda-right {
+        width: 100%;
+    }
+
+    .titulo-banda {
+        font-size: clamp(3.5rem, 12vw, 6rem);
+    }
+
+    .foto-grupo img {
+        max-height: 500px;
+        object-fit: cover;
+    }
+
+    .miembros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 45px 20px;
+    }
+
+    .miembro:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .bio {
+        gap: 25px;
+    }
+
+}
+
+/* =====================================
+   CELULARES
+===================================== */
+
+@media (max-width: 600px) {
+
+    /* Encabezado */
+
+    .header {
+        position: relative;
+        flex-direction: column;
+        padding: 18px 12px;
+        gap: 20px;
+    }
+
+    .logo {
+        font-size: 2.3rem;
+    }
+
+    .nav {
+        width: 100%;
+    }
+
+    .nav ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-items: center;
+        gap: 18px 8px;
+    }
+
+    .nav li:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .nav a {
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+
+    .social {
+        gap: 25px;
+    }
+
+    /* Página */
+
+    .la-banda {
+        padding: 35px 16px 65px;
+    }
+
+    .banda-top {
+        margin-bottom: 65px;
+        gap: 35px;
+    }
+
+    .titulo-banda {
+        font-size: clamp(3rem, 13vw, 5rem);
+        margin-bottom: 22px;
+    }
+
+    .foto-grupo {
+        width: 100%;
+    }
+
+    .foto-grupo img {
+        max-height: none;
+        object-fit: contain;
+    }
+
+    .banda-right {
+        padding-top: 0;
+    }
+
+    .slogan {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+        margin-bottom: 22px;
+    }
+
+    .descripcion p {
+        font-size: 0.95rem;
+    }
+
+    /* Integrantes */
+
+    .titulo-conoce {
+        gap: 12px;
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        margin-bottom: 40px;
+    }
+
+    .titulo-conoce .linea {
+        width: 30px;
+    }
+
+    .miembros {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .miembro:last-child {
+        grid-column: auto;
+    }
+
+    .foto-miembro {
+        width: 155px;
+    }
+
+    /* Biografías */
+
+    .biografias-container {
+        gap: 25px;
+    }
+
+    .bio {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 18px;
+        gap: 20px;
+    }
+
+    .bio-foto {
+        width: 145px;
+    }
+
+    .bio-texto h3 {
+        font-size: 1.5rem;
+    }
+
+    .bio-texto h3 span {
+        display: block;
+        margin: 5px 0 0;
+    }
+
+    .bio-texto p {
+        font-size: 0.95rem;
+    }
+
+}
+
+/* =====================================
+   CELULARES PEQUEÑOS
+===================================== */
+
+@media (max-width: 360px) {
+
+    .logo {
+        font-size: 2rem;
+    }
+
+    .nav a {
+        font-size: 0.75rem;
+    }
+
+    .titulo-banda {
+        font-size: 2.8rem;
+    }
+
+    .titulo-conoce {
+        font-size: 0.75rem;
+        gap: 8px;
+    }
+
+    .titulo-conoce .linea {
+        width: 20px;
+    }
+
+    .bio {
+        padding: 20px 12px;
+    }
+
+}
